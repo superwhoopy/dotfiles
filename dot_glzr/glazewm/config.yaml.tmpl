@@ -38,14 +38,12 @@ window_effects:
     # Highlight the window with a colored border.
     # ** Exclusive to Windows 11 due to API limitations.
     border:
-      enabled: false
+      enabled: true
       color: '#8dbcff'
-
   # Visual effects to apply to non-focused windows.
   other_windows:
-    border:
-      enabled: true
-      color: '#a1a1a1'
+    #transparency: { enabled: true, opacity: '90%' }
+
 
 window_behavior:
   # New windows are created in this state whenever possible.
@@ -219,8 +217,8 @@ keybindings:
   - commands: ['wm-cycle-focus']
     bindings: ['alt+space']
 
-  # Change the focused window to be floating.
-  - commands: ['toggle-floating --centered']
+  # Change the focused window to be floating and on top.
+  - commands: ['toggle-floating --centered --shown-on-top']
     bindings: ['alt+shift+space']
 
   # Change the focused window to be tiling.
