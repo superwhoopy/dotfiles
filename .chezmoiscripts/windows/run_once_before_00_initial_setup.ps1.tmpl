@@ -82,9 +82,9 @@ try {
 ################################################################################
 # Decipher age encryption key
 ################################################################################
-$age_private_key = Join-Path $env:USERPROFILE ".config\chezmoi\key.txt"
+$age_private_key = Join-Path $env:USERPROFILE ".config\chezmoi\key-pq.txt"
 $age_private_key_dir = Split-Path -Parent -Path $age_private_key
-$age_private_key_enc = "{{ .chezmoi.sourceDir }}\key.txt.age"
+$age_private_key_enc = "{{ .chezmoi.sourceDir }}\key-pq.txt.age"
 $private_key_is_decrypted = Test-Path -Path $age_private_key -PathType leaf
 if (! $private_key_is_decrypted) {
   Write-Blue "Decrypt age private key from $age_private_key_enc"

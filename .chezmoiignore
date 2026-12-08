@@ -38,4 +38,4 @@ ctags.d
 .chezmoiscripts/windows/*
 _netrc
 {{ end }}
-key.txt.age
+key-pq.txt.age
