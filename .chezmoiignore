@@ -4,6 +4,7 @@
 ################################################################################
 README.md
 projects
+key-pq.txt.age
 
 ################################################################################
 # FILES IGNORED ON WINDOWS
@@ -37,5 +38,5 @@ AppData
 ctags.d
 .chezmoiscripts/windows/*
 _netrc
+.wslconfig
 {{ end }}
-key-pq.txt.age
