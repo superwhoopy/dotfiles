@@ -232,6 +232,13 @@ then
   fi
 fi
 
+# forgejo ######################################################################
+if _command_exists fj;
+then
+  eval "$(fj completion zsh)"
+else
+  _warnmsg "Consider installing forgejo-cli"
+fi
 # ##############################################################################
 
 # prompt user for global upgrade
