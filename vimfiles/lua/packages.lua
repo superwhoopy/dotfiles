@@ -688,9 +688,9 @@ P.plugins = {
     'nvim-treesitter/nvim-treesitter',
     lazy = false,
     build = ':TSUpdate',
-    config = true,
     branch = 'main',
-    -- config = nvim_treesitter_fn,
+    -- config = true,
+    config = nvim_treesitter_fn,
   },
 
   "rafamadriz/friendly-snippets", -- snippets
