@@ -423,7 +423,10 @@ local snacks_opts = {
         style = 'terminal',
         stack = true,
       },
-      shell = { 'ucrt64', '-no-start', '-full-path', '-shell', 'zsh' }
+      shell = (
+        haswin32 and { 'ucrt64', '-no-start', '-full-path', '-shell', 'zsh' }
+        or nil
+      )
     },
     words = { enabled = true },
 }

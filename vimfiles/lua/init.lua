@@ -208,7 +208,7 @@ local function _ts_setup()
     "python",
     "rst",
     "rust",
-    "tlaplus",
+    "tla",
     "toml",
   }
   require('nvim-treesitter').install(additional_filetypes)
