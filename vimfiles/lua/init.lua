@@ -46,6 +46,49 @@ for direction, key in pairs({ left = 'h', right = 'l', down = 'j', up = 'k' }) d
                  { desc = "Open tag in window " .. direction })
 end
 
+-- -----------------------------------------------------------------------------
+-- RESIZING FUNCTIONS
+-- -----------------------------------------------------------------------------
+local resize_step = 2
+
+local function resize_horizontal(move_left)
+  local move_right = not move_left
+  local cur = vim.fn.winnr()
+  local has_right_neighbor = (vim.fn.winnr("l") ~= cur)
+
+  -- If there is a window to the right, moving the border left shrinks us;
+  -- if we are at the rightmost edge, moving the border left grows us.
+  local grow = (
+      (has_right_neighbor and move_right) or
+      ((not has_right_neighbor) and move_left)
+  )
+  local sign = grow and "+" or "-"
+
+  vim.cmd("vertical resize " .. sign .. resize_step)
+end
+
+local function resize_vertical(move_down)
+  local move_up = not move_down
+  local cur = vim.fn.winnr()
+  local has_below_neighbor = vim.fn.winnr("j") ~= cur
+
+  -- If there is a window below, moving the border down grows us;
+  -- if we are at the bottom edge, moving the border down shrinks us.
+  local grow = (
+    (has_below_neighbor and move_down) or
+    ((not has_below_neighbor) and move_up)
+  )
+  local sign = grow and "+" or "-"
+
+  vim.cmd("resize " .. sign .. resize_step)
+end
+
+vim.keymap.set("n", "<C-S-h>", function() resize_horizontal(true) end, { desc = "Move vertical border left" })
+vim.keymap.set("n", "<C-S-l>", function() resize_horizontal(false) end, { desc = "Move vertical border right" })
+vim.keymap.set("n", "<C-S-j>", function() resize_vertical(true) end, { desc = "Move horizontal border down" })
+vim.keymap.set("n", "<C-S-k>", function() resize_vertical(false) end, { desc = "Move horizontal border up" })
+-- -----------------------------------------------------------------------------
+
 vim.keymap.set('n', '<Leader>sb',
                '<Cmd>lua require("utils").switch_word_under_cursor()<CR>',
                { nowait = true,
@@ -211,7 +254,10 @@ local function _ts_setup()
     "tla",
     "toml",
   }
-  require('nvim-treesitter').install(additional_filetypes)
+
+  -- installation of the language is done in nvim-treesitter plugin
+  -- configuration
+  -- require('nvim-treesitter').install(additional_filetypes)
 
   vim.api.nvim_create_autocmd('FileType', {
     pattern = additional_filetypes,
