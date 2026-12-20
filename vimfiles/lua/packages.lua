@@ -389,6 +389,10 @@ local snacks_opts = {
           "^ssh://git@dev.ks.int:7999/(.*)/(.*).git",
           "dev.ks.int/stash/projects/%1/repos/%2"
         },
+        {
+          "^ssh://git@forgejo.ks.int:222/(.*)/(.*).git",
+          "https://forgejo.ks.int/%1/%2"
+        },
       },
       url_patterns = {
         ["dev.ks.int"] = {
@@ -396,6 +400,12 @@ local snacks_opts = {
           file = "/browse/{file}?at={branch}#{line_start}-{line_end}",
           permalink = "/browse/{file}?at={commit}#{line_start}-{line_end}",
           commit = "/commits/{commit}",
+        },
+        ["forgejo.ks.int"] = {
+          branch = "/src/branch/{branch}",
+          file = "/src/branch/{branch}/{file}#L{line_start}-L{line_end}",
+          permalink = "/src/commit/{commit}/{file}#L{line_start}-L{line_end}",
+          commit = "/src/commit/{commit}",
         }
       }
     },
